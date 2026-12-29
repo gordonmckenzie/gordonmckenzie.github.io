@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Claude found the mistakes in my 3D print - Gordon McKenzie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="I gave it the G-code from a print that went badly. It told me what I got wrong, and the reprint is a lot cleaner.">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="canonical" href="https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude found the mistakes in my 3D print">
+<meta property="og:description" content="I gave it the G-code from a print that went badly. It told me what I got wrong, and the reprint is a lot cleaner.">
+<meta property="og:url" content="https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html">
+<meta property="og:image" content="https://gordonmckenzie.github.io/assets/blog/claude-in-the-slicer.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gagmckenzie">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/blog.css">
+</head>
+<body class="blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="name" href="../index.html">Gordon McKenzie</a>
+  <nav aria-label="Main"><a href="../blog/index.html">Blog</a><a href="../index.html#elsewhere">Contact</a></nav>
+</header>
+<main id="main" class="wrap post">
+<article>
+<header>
+<p class="topic">3D printing</p>
+<h1>Claude found the mistakes in my 3D print</h1>
+<svg class="art" viewBox="0 0 160 110" aria-hidden="true" focusable="false"><path d="M80 14 132 38 80 62 28 38z"/><path d="M28 55 80 79l52-24M28 72 80 96l52-24"/><path class="flow" pathLength="1" d="M52 38h56"/><circle class="dot" cx="80" cy="38" r="5"/></svg>
+</header>
+<p class="lead">I printed a remote control for my CyberBrick kit and got the settings wrong. It strung, it wasted plastic on supports and parts of it didn't fit. So I gave Claude the G-code, the file of instructions the printer had followed, and asked what I'd done.</p>
+<figure class="shot"><img src="../assets/blog/failed-remote.jpg" width="1440" height="1298" alt="A yellow 3D-printed remote control on a black table. The left stick hole has ragged edges and shows the electronics inside. The joystick stems are rough and lumpy, thin strings of plastic hang off the edges, and three parts lie loose beside it."><figcaption>The first remote. The joystick stems are rough, the edges are ragged and there are stray strings.</figcaption></figure>
+
+<h2>What I got wrong</h2>
+<p>Claude compared my G-code with the designer's original files. This is its answer:</p>
+<figure class="shot"><img src="../assets/blog/print-diagnosis.png" width="976" height="740" alt="Claude's reply, headed What went wrong and what I changed. Supports: automatic supports were on for every part, using about 22 grams, and are now cut to about 6. Stringing: the nozzle is now 205 degrees instead of 220. Fit: the button cap was upside down and both stick tips weren't upright, and are now turned the right way up."><figcaption>Supports down from 22 g to 6 g, the nozzle 15 °C cooler, and three parts turned the right way up.</figcaption></figure>
+<p>The supports are the one that stings. The designer had already painted them on by hand, only where they were needed, and that paint was still in my file. I'd switched on automatic supports over the top of it.</p>
+<p>I wouldn't have found that by looking at the print. You can see that a part is bad. The G-code says why.</p>
+
+<h2>The reprint</h2>
+<p>Claude rebuilt the job as four plates and test-sliced each one. The small parts that have to fit together get a plate of their own, so a bad fit costs me 47 minutes and not an afternoon:</p>
+<table>
+  <caption>The plan, in PLA</caption>
+  <tr><th scope="row">Joystick parts and button</th><td>47 min, 10 g</td></tr>
+  <tr><th scope="row">Frame and back shell</th><td>4 h 4 min, 55 g</td></tr>
+  <tr><th scope="row">Front panel and battery door</th><td>4 h 39 min, 61 g</td></tr>
+  <tr><th scope="row">Black parts</th><td>31 min, 8 g</td></tr>
+</table>
+<p>Only the black parts are done so far. They're a lot cleaner than my first attempt:</p>
+<figure class="shot"><img src="../assets/blog/remote-parts.jpg" width="1440" height="696" alt="Four black printed parts on a grey printer bed: a long flat strip with cut-outs, two small tabs and a switch cap. Fine hairs of plastic cling to the edges."><figcaption>The black parts from the reprint, with a few fine hairs left to pick off.</figcaption></figure>
+<p>There's still a little stringing. I'll add a photo of the whole remote when it's together.</p>
+
+<h2>How it's put together</h2>
+<ol class="flow-steps">
+  <li><strong>Claude</strong> runs in the desktop app on my Mac.</li>
+  <li><strong>An MCP connector</strong> gives it tools for the slicer.</li>
+  <li><strong>OrcaSlicer</strong> turns the model into G-code, and has a plugin that answers those tools.</li>
+  <li><strong>OctoPi</strong>, which is OctoPrint on a Raspberry Pi 3, looks after the printer.</li>
+  <li><strong>The printer</strong> is a Creality Ender-3 V3 SE.</li>
+</ol>
+<figure class="shot"><img src="../assets/blog/printer-and-pi.jpg" width="1000" height="725" alt="A black Creality Ender printer with four small parts on its bed. A Raspberry Pi in a black case sits to its left, connected by a white cable."><figcaption>The printer, with the Raspberry Pi on the left.</figcaption></figure>
+<p>I didn't write the connector. It's <a href="https://github.com/MaxEllis/orcaslicer-mcp">orcaslicer-mcp</a>, a free, open-source project by Max Ellis. With it, Claude can read what's on the plate, look up any setting and change it. Each change is listed in a panel beside the model, with its own undo.</p>
+
+<h2>What it can't do yet</h2>
+<p>Claude prepares the print and I start it. With OctoPrint, this connector can only read the printer's status. Giving Claude control of the printer is the next step, and I'll write that up when it works.</p>
+
+<h2>Gotchas</h2>
+<h3>OrcaSlicer needs a key for the Pi</h3>
+<p>OctoPrint won't take instructions from just anyone on the network. OrcaSlicer needs an API key from it before the two will talk. Put the key straight into OrcaSlicer's printer settings, and keep it out of the chat.</p>
+<h3>Open the project, don't import it</h3>
+<p>A 3MF file can carry the designer's settings and painted supports as well as the shapes. Use File, then Open Project, and check what came with it before you change anything.</p>
+<h3>There are two versions of the connector</h3>
+<p>I use the plugin, which works with the normal OrcaSlicer. It reads and changes settings, but I press Slice. A separate build replaces OrcaSlicer, and also lets Claude load models and slice them.</p>
+<h3>Check the slice is current</h3>
+<p>Change a setting after slicing and the old time and weight are still sitting there. The connector marks them as out of date, so ask before you believe the numbers.</p>
+<h3>This will change soon</h3>
+<p>OrcaSlicer 2.6 is due to have its own MCP server built in, and the author of this one plans to retire it then.</p>
+
+<h2>If you try this</h2>
+<ul>
+  <li><strong>Keep the G-code from bad prints.</strong> Mine was still in my Downloads folder, and it was the best evidence I had.</li>
+  <li><strong>Give Claude the original file too.</strong> The comparison found the mistakes.</li>
+  <li><strong>Say what looked wrong.</strong> Stringing, supports and fit each have different causes.</li>
+</ul>
+<p>Claude can also design the part in the first place. That's <a href="../blog/3d-printing-with-claude.html">a different story</a>, with a red energy beam in it.</p>
+
+<h2>Equipment</h2>
+<ul class="kit">
+  <li><a href="https://store.creality.com/uk/products/ender-3-v3-se-3d-printer">Creality Ender-3 V3 SE</a><span>The printer</span></li>
+  <li><a href="https://www.raspberrypi.com/products/raspberry-pi-3-model-b/">Raspberry Pi 3</a><span>Runs OctoPi</span></li>
+  <li><a href="https://github.com/guysoft/OctoPi">OctoPi</a><span>Free</span></li>
+  <li><a href="https://github.com/OrcaSlicer/OrcaSlicer">OrcaSlicer</a><span>The slicer, free</span></li>
+  <li><a href="https://github.com/MaxEllis/orcaslicer-mcp">orcaslicer-mcp</a><span>Connects Claude to it, free</span></li>
+  <li><a href="https://wiki.bambulab.com/en/makerworld/cyberbrick/intro">CyberBrick</a><span>The kit the remote is for</span></li>
+</ul>
+</article>
+<p class="next"><span>Next</span><a href="../blog/3d-printing-with-claude.html">Designing a 3D print by describing it</a></p>
+</main>
+<footer class="wrap"><p>Views are my own, not my employer's.</p></footer>
+</body>
+</html>
