@@ -109,8 +109,8 @@ h1 { padding: 26px var(--gutter) 0; font-size: clamp(54px, 17.4vw, 88px); line-h
 .elsewhere { padding-top: 84px; }
 .elsewhere > p, .sub { margin-top: 14px; max-width: 36em; }
 .elsewhere ul { margin-top: 22px; border-top: 1px solid var(--rule); }
-.elsewhere li a { display: flex; justify-content: space-between; align-items: center; padding: 17px 0; border-bottom: 1px solid var(--rule); font: 700 25px/1.2 var(--display); letter-spacing: -.03em; text-decoration: none; }
-.elsewhere li a::after { content: ""; width: 26px; height: 14px; background: var(--indigo); clip-path: polygon(0 43%, 82% 43%, 62% 10%, 70% 0, 100% 50%, 70% 100%, 62% 90%, 82% 57%, 0 57%); transition: translate .3s; }
+.elsewhere li a { display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 17px 0; border-bottom: 1px solid var(--rule); font: 700 25px/1.2 var(--display); letter-spacing: -.03em; text-decoration: none; }
+.elsewhere li a::after { content: ""; flex: none; width: 26px; height: 14px; background: var(--indigo); clip-path: polygon(0 43%, 82% 43%, 62% 10%, 70% 0, 100% 50%, 70% 100%, 62% 90%, 82% 57%, 0 57%); transition: translate .3s; }
 .elsewhere li a:hover { color: var(--indigo); }
 .elsewhere li a:hover::after { translate: 6px 0; }
 footer { padding-block: 44px 56px; font-size: 15px; color: var(--pewter); }

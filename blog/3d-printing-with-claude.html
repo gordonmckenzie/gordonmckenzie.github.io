@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Designing a 3D print by describing it - Gordon McKenzie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How a red energy beam for a brick figure went from a sentence to a part with real tolerances.">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="canonical" href="https://gordonmckenzie.github.io/blog/3d-printing-with-claude.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Designing a 3D print by describing it">
+<meta property="og:description" content="How a red energy beam for a brick figure went from a sentence to a part with real tolerances.">
+<meta property="og:url" content="https://gordonmckenzie.github.io/blog/3d-printing-with-claude.html">
+<meta property="og:image" content="https://gordonmckenzie.github.io/assets/blog/3d-printing-with-claude.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gagmckenzie">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/blog.css">
+</head>
+<body class="blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="name" href="../index.html">Gordon McKenzie</a>
+  <nav aria-label="Main"><a href="../blog/index.html">Blog</a><a href="../index.html#elsewhere">Contact</a></nav>
+</header>
+<main id="main" class="wrap post">
+<article>
+<header>
+<p class="topic">3D printing</p>
+<h1>Designing a 3D print by describing it</h1>
+<svg class="art" viewBox="0 0 160 110" aria-hidden="true" focusable="false"><path d="M28 96V14h104v82M18 96h124M28 30h104"/><path d="M70 24h20v16l-10 9-10-9z"/><path class="flow" pathLength="1" d="M52 88h56M52 80h56M52 72h56M52 64h56"/><circle class="dot" cx="80" cy="56" r="4"/></svg>
+</header>
+<p class="lead">I can write software, but I've never learned CAD. Now I describe the part I want and Claude models it, with real dimensions I can change. This is how that went for one small red part we never used.</p>
+
+<h2>The part: a red energy beam</h2>
+<p>The job was a special effect for a brick-built figure: the red beam that fires from a hero's visor in the films. It had to rest against the figure's face, stay level without being held, and come in different lengths.</p>
+<figure class="shot"><img src="../assets/blog/beam-set.svg" width="960" height="392" alt="Side view of a brick figure facing right. A long red beam runs from its visor and rests on a green stand 28.8 millimetres high. Two shorter beams, 96 and 48 millimetres, lie below."><figcaption>The set, drawn from the dimensions in Claude's design. The dark squares are sockets that fit over brick studs. The stand is as tall as three bricks.</figcaption></figure>
+
+<h2>The details that make it work</h2>
+<ul>
+  <li><strong>The stand is green on purpose.</strong> A video app can remove it along with the green screen, so the beam appears to float.</li>
+  <li><strong>The height is three bricks.</strong> That puts the middle of the beam at the visor.</li>
+  <li><strong>The beam has sockets underneath</strong> at the usual 8 mm brick spacing, so it sits on studs anywhere along its length.</li>
+  <li><strong>The stand grips a baseplate.</strong> It's light enough to slide on a bare table.</li>
+</ul>
+
+<h2>Test it before you print it</h2>
+<p>A failed print costs an evening. This design came with a simulation: drop the beam onto its stand, then nudge the far end. To pass, the beam has to stay on, the stand has to stay upright and the beam has to move less than 10 mm.</p>
+
+<h2>Gotchas</h2>
+<h3>Say when a measurement is a guess</h3>
+<p>The figure's face was sized from photos, not callipers. Because Claude knew that, it made the curve adjustable between 9.5 and 14 mm and marked the number as rough. A guess that looks like a fact is how you get a part that nearly fits.</p>
+<h3>Things that fit in theory jam in plastic</h3>
+<p>A brick stud is 4.8 mm across. The sockets are 5.1 mm. That extra 0.3 mm lets the beam lift off without pulling the scene apart.</p>
+<h3>Give it your printer</h3>
+<p>Claude had my printer's model and bed size from the start, so the parts fit the bed and the settings came with them.</p>
+<table>
+  <caption>Settings in the design</caption>
+  <tr><th scope="row">Material</th><td>PLA, red</td></tr>
+  <tr><th scope="row">Layer height</th><td>0.16 mm</td></tr>
+  <tr><th scope="row">Walls</th><td>3</td></tr>
+  <tr><th scope="row">Infill</th><td>15% (40% for the stand)</td></tr>
+</table>
+
+<h2>How it ended</h2>
+<p>We never used the beam. The boys were being silly, and no amount of tolerance fixes that. I don't mind much. The method is the part I'll use again.</p>
+
+<h2>How I'd brief it</h2>
+<blockquote>
+  <p>I want to print [the part] for [what it's for]. It has to fit [this object], which I measured with [callipers, a ruler, a photo]. My printer is [model]. A child will handle it. Make the uncertain sizes adjustable, and tell me what you assumed.</p>
+</blockquote>
+<p>The last sentence does the most work.</p>
+
+<h2>Equipment</h2>
+<ul class="kit">
+  <li><a href="https://store.creality.com/uk/products/ender-3-v3-se-3d-printer">Creality Ender-3 V3 SE</a><span>The printer, about £150</span></li>
+  <li><a href="https://www.3djake.uk/esun/pla-cold-white">eSUN PLA+</a><span>Filament</span></li>
+</ul>
+</article>
+<p class="next"><span>Next</span><a href="../blog/how-i-use-claude-at-home.html">How I use Claude at home</a></p>
+</main>
+<footer class="wrap"><p>Views are my own, not my employer's.</p></footer>
+</body>
+</html>

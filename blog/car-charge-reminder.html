@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Teaching Claude to check my car - Gordon McKenzie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Claude reads my Volvo&#x27;s battery every evening and tells me when to plug it in. It took one late night and one misleading error message.">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="canonical" href="https://gordonmckenzie.github.io/blog/car-charge-reminder.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Teaching Claude to check my car">
+<meta property="og:description" content="Claude reads my Volvo&#x27;s battery every evening and tells me when to plug it in. It took one late night and one misleading error message.">
+<meta property="og:url" content="https://gordonmckenzie.github.io/blog/car-charge-reminder.html">
+<meta property="og:image" content="https://gordonmckenzie.github.io/assets/blog/car-charge-reminder.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gagmckenzie">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/blog.css">
+</head>
+<body class="blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="name" href="../index.html">Gordon McKenzie</a>
+  <nav aria-label="Main"><a href="../blog/index.html">Blog</a><a href="../index.html#elsewhere">Contact</a></nav>
+</header>
+<main id="main" class="wrap post">
+<article>
+<header>
+<p class="topic">Car and home</p>
+<h1>Teaching Claude to check my car</h1>
+<svg class="art" viewBox="0 0 160 110" aria-hidden="true" focusable="false"><path d="M14 76V62q0-7 8-8l14-3 13-17q3-4 9-4h32q6 0 10 5l12 16 14 3q8 2 8 9v13h-10M36 76H26M92 76H60"/><circle cx="48" cy="76" r="12"/><circle cx="104" cy="76" r="12"/><path class="flow" pathLength="1" d="M134 64h8q8 0 8-10V26"/><circle class="dot" cx="150" cy="22" r="5"/></svg>
+</header>
+<p class="lead">I forget to plug the car in. Volvo's app will tell me the battery level if I open it, but opening it is the part I forget. So I had Claude build a way to read the car itself, and now it checks every evening and only speaks up when I need to do something.</p>
+
+<h2>What it does</h2>
+<p>At 7:15 each evening, Claude reads the charge on my Volvo EX30. If the car is plugged in, it does nothing. If it isn't, I get a message in two cases:</p>
+<ul>
+  <li>the battery is below 40%, or below 60% on Fridays and Saturdays</li>
+  <li>tomorrow's calendar has a drive that would use more than 70% of the range. On Fridays it looks at the whole weekend.</li>
+</ul>
+<p>The second rule is the reason to use Claude and not a simple alert. It reads the location in a calendar entry, estimates the round trip and compares it with the range. A fixed threshold can't do that.</p>
+<p>It hasn't had to remind me yet. It only started on 28 December, so I'll add a screenshot when the first one arrives.</p>
+
+<h2>How it's put together</h2>
+<ol class="flow-steps">
+  <li><strong>The car</strong> reports to Volvo.</li>
+  <li><strong>Volvo's Energy API</strong> shares the reading.</li>
+  <li><strong>A small server</strong> on Cloudflare Workers fetches it.</li>
+  <li><strong>Claude</strong> asks that server through a custom connector.</li>
+  <li><strong>A scheduled task</strong> does the asking each evening.</li>
+</ol>
+<p>The server speaks <a href="https://modelcontextprotocol.io/">MCP</a>, the open standard Claude uses to talk to other systems. Claude Code wrote it in TypeScript. This is part of a real reply from the car, with the timestamps removed:</p>
+<pre><code>"batteryChargeLevel": {
+  "value": 48, "unit": "percentage"
+},
+"electricRange": {
+  "value": 228, "unit": "km"
+},
+"chargerConnectionStatus": {
+  "value": "DISCONNECTED"
+}</code></pre>
+<p>That's 48% and about 142 miles. The first version was finished late on a Sunday evening, and the reminder was set up before 2am. Most of the time in between went on the second gotcha below.</p>
+
+<h2>Gotchas</h2>
+<h3>An API key isn't enough</h3>
+<p>Volvo's key only works with short-lived test tokens. For something that keeps running you have to publish an application on <a href="https://developer.volvocars.com/">Volvo's developer portal</a>, with terms and a privacy policy, even if you're the only user. Claude wrote both pages.</p>
+<h3>"Does not belong to allowed markets"</h3>
+<p>Everything passed its tests, then Volvo refused the live server with that message. It reads as if something is wrong with the car. The real problem was where the request appeared to come from: ordinary Cloudflare Worker traffic looked American to Volvo, even from a London data centre. Retrying from other European regions didn't fix it. Sending the requests out through <a href="https://developers.cloudflare.com/changelog/post/2026-06-05-gateway-egress/">Cloudflare's gateway</a> did.</p>
+<h3>Sign-ins expire if you don't use them</h3>
+<p>Volvo drops a sign-in that sits idle, so the server renews it every 12 hours. When Volvo ends the session anyway, the tool says so and gives me the page to sign in again.</p>
+<h3>Check which sign&#8209;in service you're on</h3>
+<p>Volvo is retiring its older one on 31 January 2027. If your client ID starts with <code>dc-</code> and not <code>vid-dc-</code>, make a new application.</p>
+
+<h2>The prompt that matters</h2>
+<p>The code gets the data. The scheduled task decides whether I ever want to read the messages. This is the core of mine, shortened:</p>
+<blockquote>
+  <p>Stay silent unless a reminder is due. If the car is plugged in, send nothing. If it's unplugged, a reminder is due when the battery is below today's threshold, or the range is short for upcoming driving.</p>
+  <p>Say distances are estimates. Do not guess a home address. If the reading is more than three days old, mention its age. Do not post "all fine" messages.</p>
+</blockquote>
+<p>Half of it is about what not to say. I'd write that half first next time.</p>
+
+<h2>Next: the heating</h2>
+<p>If Claude knows when the car has gone, it could turn the heating down. I haven't let it. For now a trial only writes down what it would have done:</p>
+<ul>
+  <li>Ten minutes of driving counts as leaving, so moving the car on the drive doesn't.</li>
+  <li>Parking within 200 metres of home counts as coming back.</li>
+  <li>It stores the distance from home and never the car's position.</li>
+  <li>It has no access to the thermostat at all.</li>
+</ul>
+<p>So far it has noticed the car starting and stopping within a minute of the car reporting it. If the log agrees with what I actually did for a few weeks, I'll connect the heating and write that up too.</p>
+
+<h2>If you try this</h2>
+<ul>
+  <li><strong>Ask for the narrowest permissions.</strong> Mine can only read.</li>
+  <li><strong>Test against a fake.</strong> Claude built a pretend Volvo, so changes are checked without touching the car.</li>
+  <li><strong>Keep secrets out of the chat.</strong> They go into the server when it's deployed, never into a conversation.</li>
+</ul>
+
+<h2>Equipment</h2>
+<ul class="kit">
+  <li><a href="https://www.volvocars.com/uk/cars/ex30-electric/">Volvo EX30</a><span>The car</span></li>
+  <li><a href="https://www.wickes.co.uk/Hypervolt-Home-3-Pro-7kW-UltraWhite-5m-Tethered-Lead-Smart+Solar-EV-Charger---OVO-Charge-Anytime-Compatible+Works-with-Octopus/p/299585">Hypervolt Home 3 Pro</a><span>The home charger</span></li>
+  <li><a href="https://developer.volvocars.com/">Volvo Cars developer portal</a><span>Where the readings come from</span></li>
+  <li><a href="https://workers.cloudflare.com/">Cloudflare Workers</a><span>Runs the server</span></li>
+  <li><a href="https://www.hivehome.com/products/hive-thermostat">Hive Thermostat</a><span>For the heating trial</span></li>
+</ul>
+</article>
+<p class="next"><span>Next</span><a href="../blog/family-meal-plan.html">A family meal plan that runs from the calendar</a></p>
+</main>
+<footer class="wrap"><p>Views are my own, not my employer's.</p></footer>
+</body>
+</html>

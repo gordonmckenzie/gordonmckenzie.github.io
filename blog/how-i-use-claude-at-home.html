@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>How I use Claude at home - Gordon McKenzie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Projects, connectors and scheduled tasks, and the five rules I follow before letting any of them near the house.">
+<meta name="theme-color" content="#F3F2EE">
+<link rel="canonical" href="https://gordonmckenzie.github.io/blog/how-i-use-claude-at-home.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How I use Claude at home">
+<meta property="og:description" content="Projects, connectors and scheduled tasks, and the five rules I follow before letting any of them near the house.">
+<meta property="og:url" content="https://gordonmckenzie.github.io/blog/how-i-use-claude-at-home.html">
+<meta property="og:image" content="https://gordonmckenzie.github.io/assets/blog/how-i-use-claude-at-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@gagmckenzie">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/blog.css">
+</head>
+<body class="blog">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar wrap">
+  <a class="name" href="../index.html">Gordon McKenzie</a>
+  <nav aria-label="Main"><a href="../blog/index.html">Blog</a><a href="../index.html#elsewhere">Contact</a></nav>
+</header>
+<main id="main" class="wrap post">
+<article>
+<header>
+<p class="topic">Set-up</p>
+<h1>How I use Claude at home</h1>
+<svg class="art" viewBox="0 0 160 110" aria-hidden="true" focusable="false"><path d="M22 58 80 16l58 42M36 50v44h88V50"/><path class="flow" pathLength="1" d="M52 78C66 78 66 58 80 58S94 78 108 78"/><circle cx="52" cy="78" r="6"/><circle cx="108" cy="78" r="6"/><circle class="dot" cx="80" cy="58" r="5"/></svg>
+</header>
+<p class="lead">I build AI products for a living, and some of the most useful things I've made with Claude lately are at home. It checks whether the car needs charging, plans the family dinners and helps me design parts for the 3D printer. This is the set-up behind all of it.</p>
+
+<h2>One job, one project</h2>
+<p>Each area gets its own <a href="https://support.claude.com/en/articles/9517075-what-are-projects">project</a>, because each has its own facts. The car project knows how the car's data arrives and when I want to hear about it. None of that belongs in a conversation about lasagne. When I come back a week later, the decisions are still there and I don't have to explain them again.</p>
+<p>For anything with code, I also keep a short file in the repository that says what the thing is for, what it must never do and how to check a change. Claude reads it before it touches anything. Mine for the car is about 20 lines, and the most useful ones are the limits.</p>
+
+<h2>Connectors, skills and plugins</h2>
+<p>These get muddled, so here is how I separate them.</p>
+<dl>
+  <dt>Connectors give Claude access</dt>
+  <dd>Google Calendar is the one that matters most at home, because dinners, trips and grocery orders all depend on the date. If there isn't a connector for something you own, you can <a href="https://claude.com/docs/connectors/custom/remote-mcp">add your own</a>. I did that for <a href="../blog/car-charge-reminder.html">the car</a>.</dd>
+  <dt>Skills give Claude a method</dt>
+  <dd>A skill is a set of written instructions for a particular kind of task. The widget that shows <a href="../blog/family-meal-plan.html">tonight's dinner</a> on my phone came from one that ships with Claude and knows how to build iPhone widgets.</dd>
+  <dt>Plugins bundle both</dt>
+  <dd>A <a href="https://claude.com/docs/extend/overview">plugin</a> packages connectors and skills into one install. It earns its place once you want the same set-up in several places, or want to give it to someone else.</dd>
+</dl>
+
+<h2>Scheduled tasks do the remembering</h2>
+<p>A chat only helps when I think to open it. A <a href="https://claude.com/docs/cowork/scheduled-tasks">scheduled task</a> runs without me, which suits the jobs I forget. The car check runs every evening and says nothing unless I need to do something.</p>
+
+<h2>What I'd tell anyone starting</h2>
+<ol class="rules">
+  <li><strong>Decide where the truth lives.</strong> For meals it's one document. The calendar and my phone both read from it, so there is only one place to make a change.</li>
+  <li><strong>Start with read-only access.</strong> My car connector can read the battery. It has never asked for permission to lock, unlock or start anything.</li>
+  <li><strong>Log before you act.</strong> Before anything controls my heating, it has to spend time writing down what it would have done.</li>
+  <li><strong>Write down when to stay quiet.</strong> A daily "all fine" message gets ignored within a week, and then so does the one that matters.</li>
+  <li><strong>Tell Claude what you're unsure of.</strong> "I measured this from a photo" gets you a design you can adjust. Leave it out and you get a confident part that doesn't fit.</li>
+</ol>
+
+<h2>The projects</h2>
+<ul class="links">
+  <li><a href="../blog/car-charge-reminder.html">Teaching Claude to check my car</a></li>
+  <li><a href="../blog/family-meal-plan.html">A family meal plan that runs from the calendar</a></li>
+  <li><a href="../blog/3d-printing-with-claude.html">Designing a 3D print by describing it</a></li>
+</ul>
+</article>
+<p class="next"><span>Next</span><a href="../blog/car-charge-reminder.html">Teaching Claude to check my car</a></p>
+</main>
+<footer class="wrap"><p>Views are my own, not my employer's.</p></footer>
+</body>
+</html>
