@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-GB">
+  <title>At home with Claude - Gordon McKenzie</title>
+  <id>https://gordonmckenzie.github.io/blog/</id>
+  <link href="https://gordonmckenzie.github.io/blog/"/>
+  <link rel="self" href="https://gordonmckenzie.github.io/feed.xml"/>
+  <updated>2026-12-29T00:00:00Z</updated>
+  <author><name>Gordon McKenzie</name><uri>https://gordonmckenzie.github.io/</uri></author>
+  <entry>
+    <title>How I use Claude at home</title>
+    <link href="https://gordonmckenzie.github.io/blog/how-i-use-claude-at-home.html"/>
+    <id>https://gordonmckenzie.github.io/blog/how-i-use-claude-at-home.html</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>How I set up Claude projects, connectors, skills and scheduled tasks to help run my home, and the five rules I&#x27;d give anyone starting.</summary>
+  </entry>
+  <entry>
+    <title>Teaching Claude to check my car</title>
+    <link href="https://gordonmckenzie.github.io/blog/car-charge-reminder.html"/>
+    <id>https://gordonmckenzie.github.io/blog/car-charge-reminder.html</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>Claude checks my Volvo EX30&#x27;s battery every evening and tells me when to plug it in. How I built it with Volvo&#x27;s API, an MCP server and Cloudflare Workers.</summary>
+  </entry>
+  <entry>
+    <title>A family meal plan that runs from the calendar</title>
+    <link href="https://gordonmckenzie.github.io/blog/family-meal-plan.html"/>
+    <id>https://gordonmckenzie.github.io/blog/family-meal-plan.html</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>How Claude plans our family dinners around the calendar, with one food shop per block and a phone widget that says what&#x27;s for dinner.</summary>
+  </entry>
+  <entry>
+    <title>Claude found the mistakes in my 3D print</title>
+    <link href="https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html"/>
+    <id>https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>I gave Claude the G-code from a failed 3D print. It found my mistakes with supports, stringing and fit. How it connects to OrcaSlicer and OctoPi.</summary>
+  </entry>
+  <entry>
+    <title>Designing a 3D print by describing it</title>
+    <link href="https://gordonmckenzie.github.io/blog/3d-printing-with-claude.html"/>
+    <id>https://gordonmckenzie.github.io/blog/3d-printing-with-claude.html</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>How I described a part to Claude and got a 3D-printable design with real tolerances, and the brief I&#x27;d use next time.</summary>
+  </entry>
+  <entry>
+    <title>Avengers: Doomsday, reviewed second-hand</title>
+    <link href="https://gordonmckenzie.github.io/blog/marvel-with-my-son.html"/>
+    <id>https://gordonmckenzie.github.io/blog/marvel-with-my-son.html</id>
+    <published>2026-12-29T00:00:00Z</published>
+    <updated>2026-12-29T00:00:00Z</updated>
+    <summary>My son saw Avengers: Doomsday with a grandad. I got the verdict afterwards.</summary>
+  </entry>
+</feed>

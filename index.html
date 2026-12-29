@@ -2,8 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Gordon McKenzie</title>
-<meta name="claude:search" content="Personal webpage for Gordon McKenzie, companion to The Upthread. A one-page site with an animated rope of coloured strands and a red thread that runs down through a career in medicine, research, engineering and AI, followed by recent long reads, selected papers and profile links.">
+<title>Gordon McKenzie - AI leader, founder and former ENT surgeon</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Gordon McKenzie leads AI and innovation at BigHand. Co-founder of Ayora, former academic ENT surgeon, and founder of The Upthread.">
 <meta name="theme-color" content="#F3F2EE">
@@ -22,24 +21,103 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
 <link rel="stylesheet" href="assets/site.css">
+<!-- seo:start (written by scripts/seo.py) -->
+<meta name="author" content="Gordon McKenzie">
+<meta property="og:site_name" content="Gordon McKenzie">
+<meta property="og:locale" content="en_GB">
+<link rel="alternate" type="application/atom+xml" title="Gordon McKenzie's blog" href="https://gordonmckenzie.github.io/feed.xml">
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Gordon McKenzie",
-  "url": "https://gordonmckenzie.github.io/",
-  "image": "https://gordonmckenzie.github.io/assets/gordon.jpg",
-  "jobTitle": "Senior Director, AI and Innovation",
-  "worksFor": {"@type": "Organization", "name": "BigHand", "url": "https://www.bighand.com/"},
-  "sameAs": [
-    "https://theupthread.com/author/gordon/",
-    "https://github.com/gordonmckenzie",
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "ProfilePage",
+   "@id": "https://gordonmckenzie.github.io/",
+   "url": "https://gordonmckenzie.github.io/",
+   "name": "Gordon McKenzie - AI leader, founder and former ENT surgeon",
+   "inLanguage": "en-GB",
+   "isPartOf": {
+    "@id": "https://gordonmckenzie.github.io/#website"
+   },
+   "mainEntity": {
+    "@id": "https://gordonmckenzie.github.io/#person"
+   }
+  },
+  {
+   "@type": "Person",
+   "@id": "https://gordonmckenzie.github.io/#person",
+   "name": "Gordon McKenzie",
+   "url": "https://gordonmckenzie.github.io/",
+   "image": "https://gordonmckenzie.github.io/assets/gordon.jpg",
+   "description": "Gordon McKenzie leads AI and innovation at BigHand. Co-founder of Ayora, former academic ENT surgeon, and founder of The Upthread.",
+   "jobTitle": "Senior Director of AI and Innovation",
+   "worksFor": {
+    "@type": "Organization",
+    "name": "BigHand",
+    "url": "https://www.bighand.com/"
+   },
+   "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "Hull York Medical School",
+    "url": "https://www.hyms.ac.uk/"
+   },
+   "knowsAbout": [
+    "Artificial intelligence",
+    "Legal technology",
+    "Machine learning",
+    "Software engineering",
+    "Health economics",
+    "Otolaryngology"
+   ],
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "ORCID",
+    "value": "0000-0003-0338-3513"
+   },
+   "sameAs": [
     "https://www.linkedin.com/in/gordon-a-g-mckenzie",
+    "https://github.com/gordonmckenzie",
+    "https://orcid.org/0000-0003-0338-3513",
+    "https://theupthread.com/author/gordon/",
+    "https://www.hyms.ac.uk/about/people/gordon-mckenzie",
     "https://x.com/gagmckenzie",
     "https://www.threads.net/@gordon.mckenzie"
-  ]
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://gordonmckenzie.github.io/#website",
+   "url": "https://gordonmckenzie.github.io/",
+   "name": "Gordon McKenzie",
+   "inLanguage": "en-GB",
+   "publisher": {
+    "@id": "https://gordonmckenzie.github.io/#person"
+   }
+  },
+  {
+   "@type": "Organization",
+   "name": "The Upthread",
+   "url": "https://theupthread.com/",
+   "founder": {
+    "@id": "https://gordonmckenzie.github.io/#person"
+   }
+  },
+  {
+   "@type": "Organization",
+   "name": "Ayora",
+   "founder": {
+    "@id": "https://gordonmckenzie.github.io/#person"
+   },
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "BigHand",
+    "url": "https://www.bighand.com/"
+   }
+  }
+ ]
 }
 </script>
+<!-- seo:end -->
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,7 +130,7 @@
   <header class="hero">
     <nav aria-label="Main">
       <a href="#upthread">The Upthread</a>
-      <a href="blog/index.html">Blog</a>
+      <a href="blog/">Blog</a>
       <a href="#research">Research</a>
       <a href="#elsewhere">Contact</a>
     </nav>
@@ -185,7 +263,7 @@
     <li><a href="blog/claude-in-the-slicer.html">Claude found the mistakes in my 3D print</a></li>
     <li><a href="blog/3d-printing-with-claude.html">Designing a 3D print by describing it</a></li>
   </ul>
-  <p><a class="more" href="blog/index.html">All posts</a></p>
+  <p><a class="more" href="blog/">All posts</a></p>
 </section>
 
 <section class="elsewhere wrap" id="elsewhere" aria-labelledby="elsewhere-title">

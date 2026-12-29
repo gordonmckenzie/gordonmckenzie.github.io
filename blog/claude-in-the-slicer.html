@@ -2,9 +2,9 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<title>Claude found the mistakes in my 3D print - Gordon McKenzie</title>
+<title>Fixing a bad 3D print with Claude, OrcaSlicer and MCP - Gordon McKenzie</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="I gave it the G-code from a print that went badly. It told me what I got wrong, and the reprint is a lot cleaner.">
+<meta name="description" content="I gave Claude the G-code from a failed 3D print. It found my mistakes with supports, stringing and fit. How it connects to OrcaSlicer and OctoPi.">
 <meta name="theme-color" content="#F3F2EE">
 <link rel="canonical" href="https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -22,12 +22,84 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Manrope:wght@400..800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/blog.css">
+<!-- seo:start (written by scripts/seo.py) -->
+<meta name="author" content="Gordon McKenzie">
+<meta property="og:site_name" content="Gordon McKenzie">
+<meta property="og:locale" content="en_GB">
+<link rel="alternate" type="application/atom+xml" title="Gordon McKenzie's blog" href="https://gordonmckenzie.github.io/feed.xml">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:modified_time" content="2026-12-29">
+<meta property="article:author" content="https://gordonmckenzie.github.io/">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "@id": "https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html#post",
+   "url": "https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html",
+   "mainEntityOfPage": "https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html",
+   "headline": "Claude found the mistakes in my 3D print",
+   "description": "I gave Claude the G-code from a failed 3D print. It found my mistakes with supports, stringing and fit. How it connects to OrcaSlicer and OctoPi.",
+   "image": [
+    "https://gordonmckenzie.github.io/assets/blog/claude-in-the-slicer.png",
+    "https://gordonmckenzie.github.io/assets/blog/failed-remote.jpg",
+    "https://gordonmckenzie.github.io/assets/blog/print-diagnosis.png",
+    "https://gordonmckenzie.github.io/assets/blog/remote-parts.jpg",
+    "https://gordonmckenzie.github.io/assets/blog/printer-and-pi.jpg"
+   ],
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "inLanguage": "en-GB",
+   "author": {
+    "@type": "Person",
+    "@id": "https://gordonmckenzie.github.io/#person",
+    "name": "Gordon McKenzie",
+    "url": "https://gordonmckenzie.github.io/"
+   },
+   "publisher": {
+    "@type": "Person",
+    "@id": "https://gordonmckenzie.github.io/#person",
+    "name": "Gordon McKenzie",
+    "url": "https://gordonmckenzie.github.io/"
+   },
+   "isPartOf": {
+    "@id": "https://gordonmckenzie.github.io/blog/#blog"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Gordon McKenzie",
+     "item": "https://gordonmckenzie.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Blog",
+     "item": "https://gordonmckenzie.github.io/blog/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Claude found the mistakes in my 3D print",
+     "item": "https://gordonmckenzie.github.io/blog/claude-in-the-slicer.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- seo:end -->
 </head>
 <body class="blog">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar wrap">
-  <a class="name" href="../index.html">Gordon McKenzie</a>
-  <nav aria-label="Main"><a href="../blog/index.html">Blog</a><a href="../index.html#elsewhere">Contact</a></nav>
+  <a class="name" href="../">Gordon McKenzie</a>
+  <nav aria-label="Main"><a href="../blog/">Blog</a><a href="../#elsewhere">Contact</a></nav>
 </header>
 <main id="main" class="wrap post">
 <article>
@@ -35,13 +107,14 @@
 <p class="topic">3D printing</p>
 <h1>Claude found the mistakes in my 3D print</h1>
 <svg class="art" viewBox="0 0 160 110" aria-hidden="true" focusable="false"><path d="M80 14 132 38 80 62 28 38z"/><path d="M28 55 80 79l52-24M28 72 80 96l52-24"/><path class="flow" pathLength="1" d="M52 38h56"/><circle class="dot" cx="80" cy="38" r="5"/></svg>
+<p class="byline">By <a rel="author" href="../">Gordon McKenzie</a>, <time datetime="2026-12-29">29 December 2026</time></p>
 </header>
 <p class="lead">I printed a remote control for my CyberBrick kit and got the settings wrong. It strung, it wasted plastic on supports and parts of it didn't fit. So I gave Claude the G-code, the file of instructions the printer had followed, and asked what I'd done.</p>
 <figure class="shot"><img src="../assets/blog/failed-remote.jpg" width="1440" height="1298" alt="A yellow 3D-printed remote control on a black table. The left stick hole has ragged edges and shows the electronics inside. The joystick stems are rough and lumpy, thin strings of plastic hang off the edges, and three parts lie loose beside it."><figcaption>The first remote. The joystick stems are rough, the edges are ragged and there are stray strings.</figcaption></figure>
 
 <h2>What I got wrong</h2>
 <p>Claude compared my G-code with the designer's original files. This is its answer:</p>
-<figure class="shot"><img src="../assets/blog/print-diagnosis.png" width="976" height="740" alt="Claude's reply, headed What went wrong and what I changed. Supports: automatic supports were on for every part, using about 22 grams, and are now cut to about 6. Stringing: the nozzle is now 205 degrees instead of 220. Fit: the button cap was upside down and both stick tips weren't upright, and are now turned the right way up."><figcaption>Supports down from 22 g to 6 g, the nozzle 15 °C cooler, and three parts turned the right way up.</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="../assets/blog/print-diagnosis.png" width="976" height="740" alt="Claude's reply, headed What went wrong and what I changed. Supports: automatic supports were on for every part, using about 22 grams, and are now cut to about 6. Stringing: the nozzle is now 205 degrees instead of 220. Fit: the button cap was upside down and both stick tips weren't upright, and are now turned the right way up."><figcaption>Supports down from 22 g to 6 g, the nozzle 15 °C cooler, and three parts turned the right way up.</figcaption></figure>
 <p>The supports are the one that stings. The designer had already painted them on by hand, only where they were needed, and that paint was still in my file. I'd switched on automatic supports over the top of it.</p>
 <p>I wouldn't have found that by looking at the print. You can see that a part is bad. The G-code says why.</p>
 
@@ -55,7 +128,7 @@
   <tr><th scope="row">Black parts</th><td>31 min, 8 g</td></tr>
 </table>
 <p>Only the black parts are done so far. They're a lot cleaner than my first attempt:</p>
-<figure class="shot"><img src="../assets/blog/remote-parts.jpg" width="1440" height="696" alt="Four black printed parts on a grey printer bed: a long flat strip with cut-outs, two small tabs and a switch cap. Fine hairs of plastic cling to the edges."><figcaption>The black parts from the reprint, with a few fine hairs left to pick off.</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="../assets/blog/remote-parts.jpg" width="1440" height="696" alt="Four black printed parts on a grey printer bed: a long flat strip with cut-outs, two small tabs and a switch cap. Fine hairs of plastic cling to the edges."><figcaption>The black parts from the reprint, with a few fine hairs left to pick off.</figcaption></figure>
 <p>There's still a little stringing. I'll add a photo of the whole remote when it's together.</p>
 
 <h2>How it's put together</h2>
@@ -66,7 +139,7 @@
   <li><strong>OctoPi</strong>, which is OctoPrint on a Raspberry Pi 3, looks after the printer.</li>
   <li><strong>The printer</strong> is a Creality Ender-3 V3 SE.</li>
 </ol>
-<figure class="shot"><img src="../assets/blog/printer-and-pi.jpg" width="1000" height="725" alt="A black Creality Ender printer with four small parts on its bed. A Raspberry Pi in a black case sits to its left, connected by a white cable."><figcaption>The printer, with the Raspberry Pi on the left.</figcaption></figure>
+<figure class="shot"><img loading="lazy" src="../assets/blog/printer-and-pi.jpg" width="1000" height="725" alt="A black Creality Ender printer with four small parts on its bed. A Raspberry Pi in a black case sits to its left, connected by a white cable."><figcaption>The printer, with the Raspberry Pi on the left.</figcaption></figure>
 <p>I didn't write the connector. It's <a href="https://github.com/MaxEllis/orcaslicer-mcp">orcaslicer-mcp</a>, a free, open-source project by Max Ellis. With it, Claude can read what's on the plate, look up any setting and change it. Each change is listed in a panel beside the model, with its own undo.</p>
 
 <h2>What it can't do yet</h2>
