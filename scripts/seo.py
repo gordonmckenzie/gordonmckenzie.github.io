@@ -1,4 +1,4 @@
-"""Add search metadata to every page, and write sitemap.xml, feed.xml and robots.txt.
+"""Add search metadata and visitor analytics to every page, and write sitemap.xml, feed.xml and robots.txt.
 
 Usage: python scripts/seo.py
 Safe to run repeatedly. Run it after adding, editing or regenerating a post.
@@ -16,6 +16,9 @@ SITE = "https://gordonmckenzie.uk/"
 PERSON = {"@type": "Person", "@id": SITE + "#person", "name": "Gordon McKenzie", "url": SITE}
 HOME_TITLE = "Gordon McKenzie - AI leader, founder and former ENT surgeon"
 BLOG_TITLE = "At home with Claude - Gordon McKenzie's blog"
+# Cloudflare Web Analytics. The token is public by design. 404.html carries its own copy of this tag.
+ANALYTICS = ('<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+             'data-cf-beacon=\'{"token": "2189576573444815a9e51e4b89ee5aa7"}\'></script>')
 
 # slug: search title, search description, published, last changed in substance.
 # The headline on the page stays as written; these are what search results show.
@@ -71,6 +74,7 @@ def finish(page: str, tags: list[str], graph: list[dict]) -> str:
     if graph:
         data = json.dumps({"@context": "https://schema.org", "@graph": graph}, indent=1, ensure_ascii=False)
         tags.append('<script type="application/ld+json">\n' + data.replace("<", "\\u003c") + "\n</script>")
+    tags.append(ANALYTICS)
     block = "<!-- seo:start (written by scripts/seo.py) -->\n" + "\n".join(tags) + "\n<!-- seo:end -->\n"
     page = sub(r"</head>", block + "</head>", page)
     # Link to the canonical addresses, not to index.html copies of them.
