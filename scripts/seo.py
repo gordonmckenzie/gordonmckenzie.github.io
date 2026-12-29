@@ -12,7 +12,7 @@ from html import escape, unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://gordonmckenzie.github.io/"
+SITE = "https://gordonmckenzie.uk/"
 PERSON = {"@type": "Person", "@id": SITE + "#person", "name": "Gordon McKenzie", "url": SITE}
 HOME_TITLE = "Gordon McKenzie - AI leader, founder and former ENT surgeon"
 BLOG_TITLE = "At home with Claude - Gordon McKenzie's blog"

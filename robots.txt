@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gordonmckenzie.github.io/sitemap.xml
+Sitemap: https://gordonmckenzie.uk/sitemap.xml
