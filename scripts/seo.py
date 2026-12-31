@@ -43,10 +43,6 @@ POSTS = {
         "Designing a 3D print with Claude by describing it",
         "How I described a part to Claude and got a 3D-printable design with real tolerances, and the brief I'd use next time.",
         "2026-12-29", "2026-12-29"),
-    "marvel-with-my-son": (
-        "Avengers: Doomsday, reviewed second-hand",
-        "My son saw Avengers: Doomsday with a grandad. I got the verdict afterwards.",
-        "2026-12-29", "2026-12-29"),
 }
 
 
